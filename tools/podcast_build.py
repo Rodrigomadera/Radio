@@ -20,10 +20,10 @@ COLORS = {'rosa': '#FF3B6B', 'cian': '#2FE3C8', 'ambar': '#F5A623'}
 SPOTIFY = 'https://open.spotify.com/show/6IsvrUUjdikxReJRv9Vgd2'
 SHOWS = {  # slug → description for the feed
     'hypeando': ('Hypeando', 'El impulso disruptivo: lo que se viralizó, tecnología, estrenos y chismecito internacional. '
-                             'Jueves 8:00 pm por Impulso FM 107.3.'),
+                             'Jueves 8:00 pm por Impulso FM.'),
     'cronicas-migajeras': ('Crónicas Migajeras', 'Porque alguien tenía que ponerle música a lo que no dijiste. Amor, '
-                                                 'desamor y dedicatorias. Viernes 8:00 pm por Impulso FM 107.3.'),
-    'sabado-de-rush': ('Sábado de Rush', 'Electrónica y toda la cultura que la rodea. Sábado 8:00 pm por Impulso FM 107.3.'),
+                                                 'desamor y dedicatorias. Viernes 8:00 pm por Impulso FM.'),
+    'sabado-de-rush': ('Sábado de Rush', 'Electrónica y toda la cultura que la rodea. Sábado 8:00 pm por Impulso FM.'),
 }
 e_ = html.escape
 
@@ -54,7 +54,7 @@ font-size:{min(big * .2, w * .84 / (.74 * max(map(len, name.split())))):.0f}px;l
 h1 span{{background:linear-gradient(transparent 66%,{color} 66% 97%,transparent 97%);-webkit-box-decoration-break:clone}}
 p{{position:absolute;left:{big * .08:.0f}px;bottom:{big * .1:.0f}px;font-size:{w * .03:.0f}px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}}
 p b{{color:{color}}}</style></head><body><div class="top"></div><h1><span>{e_(name)}</span></h1>
-<p>Rodrigo Madera · <b>Impulso FM 107.3</b></p></body></html>'''
+<p>Rodrigo Madera · <b>Impulso FM</b></p></body></html>'''
     with tempfile.NamedTemporaryFile('w', suffix='.html', delete=False) as f:
         f.write(page)
     subprocess.run([CHROME, '--headless=new', '--hide-scrollbars', '--virtual-time-budget=4000', f'--window-size={w},{h}',
@@ -78,7 +78,7 @@ box-shadow:0 0 0 22px rgba(255,255,255,.06)}}
 .play:after{{content:"";position:absolute;left:88px;top:62px;border-style:solid;border-width:53px 0 53px 88px;border-color:transparent transparent transparent #09090B}}
 .lbl{{position:absolute;right:90px;width:230px;text-align:center;bottom:66px;font-size:24px;letter-spacing:.2em;font-weight:700;text-transform:uppercase}}
 </style></head><body><div class="top"></div><div class="k">Escucha ahora</div><h1><span>{e_(e['show'])}</span></h1>
-<div class="ep">{e_(e['ep'])}</div><div class="f">{e_(fecha_larga(e['fecha']).capitalize())} · Impulso FM 107.3</div>
+<div class="ep">{e_(e['ep'])}</div><div class="f">{e_(fecha_larga(e['fecha']).capitalize())} · Impulso FM</div>
 <div class="play"></div><div class="lbl">Dale play</div></body></html>'''
     with tempfile.NamedTemporaryFile('w', suffix='.html', delete=False) as f:
         f.write(page)
@@ -101,7 +101,7 @@ def main():
         name = e['show']
         title = f"{name} {e['ep']}"
         page = f"{SITE}/podcast/{e['slug']}/{e['num']}/"
-        desc = f"Transmitido el {fecha_larga(e['fecha'])} por Impulso FM 107.3 · {clock(e['dur'])}. Escúchalo completo aquí."
+        desc = f"Transmitido el {fecha_larga(e['fecha'])} por Impulso FM · {clock(e['dur'])}. Escúchalo completo aquí."
         card = f"{e['slug']}-{e['num']}-og.png"
         episode_card(e, COLORS[e['color']], POD / 'img' / card)
         d = POD / e['slug'] / str(e['num'])
@@ -131,7 +131,7 @@ def main():
         for e in sorted(items, key=lambda x: x['fecha'], reverse=True):
             t = f"{e['show']} {e['ep']}"
             pub = datetime.fromisoformat(e.get('disponible') or e['fecha'] + 'T21:00:00-05:00')
-            notes = (f"Transmitido el {fecha_larga(e['fecha'])} por Impulso FM 107.3.\n\n"
+            notes = (f"Transmitido el {fecha_larga(e['fecha'])} por Impulso FM.\n\n"
                      + '\n'.join(f'{clock(s)} {c}' for s, c in e['ch'])
                      + f"\n\nEscúchalo en {SITE}/podcast/{e['slug']}/{e['num']}/")
             rows.append(f'''  <item>
@@ -172,7 +172,7 @@ def main():
                                               for e in sorted(items, key=lambda x: x['fecha'], reverse=True)),
                         encoding='utf-8')
 
-    feed(POD / 'feed.xml', 'Rodrigo Madera · Impulso FM 107.3',
+    feed(POD / 'feed.xml', 'Rodrigo Madera · Impulso FM',
          'Hypeando, Crónicas Migajeras y Sábado de Rush completos, con Rodrigo Madera.',
          f'{SITE}/podcast/img/podcast.png', live, f'{SITE}/podcast/')
     m3u(POD / 'lista.m3u', live)
