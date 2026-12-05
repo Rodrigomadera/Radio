@@ -443,5 +443,81 @@
   "temp": 1,
   "num": 7,
   "bytes": 154827884
+ },
+ {
+  "show": "Sábado de Rush",
+  "ep": "Temp.1 Ep.8",
+  "dia": "Sábado 8:00 pm",
+  "color": "cian",
+  "src": "https://pub-99bac7119c7e4a51b0f139d511ae4a1e.r2.dev/sabado-de-rush/08.mp3",
+  "ch": [
+   [
+    0,
+    "Sábado de Rush #8"
+   ]
+  ],
+  "fecha": "2026-11-21",
+  "dur": 3602,
+  "slug": "sabado-de-rush",
+  "temp": 1,
+  "num": 8,
+  "bytes": 144074820
+ },
+ {
+  "show": "Hypeando",
+  "ep": "Temp.1 Ep.9",
+  "dia": "Jueves",
+  "color": "ambar",
+  "src": "https://pub-99bac7119c7e4a51b0f139d511ae4a1e.r2.dev/hypeando/09.mp3",
+  "ch": [
+   [
+    0,
+    "Hypeando #9"
+   ]
+  ],
+  "fecha": "2026-11-26",
+  "dur": 3861,
+  "slug": "hypeando",
+  "temp": 1,
+  "num": 9,
+  "bytes": 154453778
+ },
+ {
+  "show": "Sábado de Rush",
+  "ep": "Temp.1 Ep.9",
+  "dia": "Sábado 8:00 pm",
+  "color": "cian",
+  "src": "https://pub-99bac7119c7e4a51b0f139d511ae4a1e.r2.dev/sabado-de-rush/09.mp3",
+  "ch": [
+   [
+    0,
+    "Sábado de Rush #9"
+   ]
+  ],
+  "fecha": "2026-11-28",
+  "dur": 3610,
+  "slug": "sabado-de-rush",
+  "temp": 1,
+  "num": 9,
+  "bytes": 144388259
+ },
+ {
+  "show": "Crónicas Migajeras",
+  "ep": "Temp.1 Ep.10",
+  "dia": "Viernes 8:00 pm",
+  "color": "rosa",
+  "src": "https://pub-99bac7119c7e4a51b0f139d511ae4a1e.r2.dev/cronicas-migajeras/10.mp3",
+  "ch": [
+   [
+    0,
+    "Crónicas Migajeras #10"
+   ]
+  ],
+  "fecha": "2026-12-04",
+  "dur": 3791,
+  "slug": "cronicas-migajeras",
+  "temp": 1,
+  "num": 10,
+  "bytes": 151654480
  }
 ]
