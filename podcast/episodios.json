@@ -519,5 +519,24 @@
   "temp": 1,
   "num": 10,
   "bytes": 151654480
+ },
+ {
+  "show": "Crónicas Migajeras",
+  "ep": "Temp.1 Ep.11",
+  "dia": "Viernes 8:00 pm",
+  "color": "rosa",
+  "src": "https://pub-99bac7119c7e4a51b0f139d511ae4a1e.r2.dev/cronicas-migajeras/11.mp3",
+  "ch": [
+   [
+    0,
+    "Crónicas Migajeras #11"
+   ]
+  ],
+  "fecha": "2026-12-11",
+  "dur": 3909,
+  "slug": "cronicas-migajeras",
+  "temp": 1,
+  "num": 11,
+  "bytes": 156382606
  }
 ]
